@@ -33,6 +33,7 @@ M.voci = {
   { "<leader>ff", function() Snacks.picker.files() end, "Trova file per nome", gruppo = "File" },
   { "<leader>fr", function() Snacks.picker.recent() end, "File aperti di recente", gruppo = "File" },
   { "<leader>fp", function() Snacks.picker.projects() end, "Apri un progetto", gruppo = "File" },
+  { "<leader>fN", s.nuovo_progetto, "Nuovo progetto (in ~/Progetti)", gruppo = "File" },
   { "<leader>fl", function() require("persistence").load() end, "Riprendi da dove eri rimasto", gruppo = "File" },
   { "<leader>fL", function() require("persistence").select() end, "Scegli una sessione salvata", gruppo = "File" },
   { "<leader>fn", cmd("enew"), "Nuovo file", gruppo = "File" },

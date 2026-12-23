@@ -103,6 +103,7 @@ Puoi spegnere o riaccendere i tasti WASD con `Spazio o k`: da spenti torna tutto
 | `Ctrl+P` o `Spazio f f` | trova un file scrivendo una parte del nome |
 | `Spazio f r` | file recenti |
 | `Spazio f p` | apri un progetto (da ~/Progetti e ~/Documenti) |
+| `Spazio f N` | **nuovo progetto** in ~/Progetti: scegli il tipo (vuoto, Python, C++, Web) e trovi già i file di partenza (nella schermata iniziale: `N`) |
 | `Spazio f l` | **riprendi da dove eri rimasto**: riapre i file dell'ultima volta in questa cartella (nella schermata iniziale: `u`) |
 | `Spazio e` | esplora file: `Invio` apre, `a` crea, `r` rinomina, `d` cancella, `?` mostra gli altri tasti |
 | `Spazio /` | cerca un testo in tutti i file del progetto |

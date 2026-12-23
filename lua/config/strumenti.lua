@@ -319,6 +319,65 @@ function M.ai.aggiungi()
 end
 
 ---------------------------------------------------------------------------
+-- Nuovo progetto (in ~/Progetti). Nei file, %s diventa il nome del progetto
+---------------------------------------------------------------------------
+local MODELLI = {
+  { nome = "Vuoto", apri = "README.md", file = {} },
+  {
+    nome = "Python", apri = "main.py",
+    file = {
+      ["main.py"] = { "def main():", '    print("Ciao da %s!")', "", "", 'if __name__ == "__main__":', "    main()" },
+      [".gitignore"] = { "__pycache__/", ".venv/" },
+    },
+  },
+  {
+    nome = "C++", apri = "main.cpp",
+    file = {
+      ["main.cpp"] = { "#include <iostream>", "", "int main() {", '    std::cout << "Ciao da %s!" << std::endl;', "    return 0;", "}" },
+      [".gitignore"] = { "build/", "*.o", "main" },
+    },
+  },
+  {
+    nome = "Web (HTML, CSS, JavaScript)", apri = "index.html",
+    file = {
+      ["index.html"] = {
+        "<!doctype html>", '<html lang="it">', "<head>", '  <meta charset="utf-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">', "  <title>%s</title>",
+        '  <link rel="stylesheet" href="style.css">', "</head>", "<body>", "  <h1>Ciao da %s!</h1>",
+        '  <script src="script.js"></script>', "</body>", "</html>",
+      },
+      ["style.css"] = { "body {", "  font-family: system-ui, sans-serif;", "  margin: 2rem;", "}" },
+      ["script.js"] = { 'console.log("Ciao da %s!");' },
+    },
+  },
+}
+
+function M.nuovo_progetto()
+  Snacks.input({ prompt = "Nome del nuovo progetto" }, function(nome)
+    if not nome or vim.trim(nome) == "" then return end
+    nome = vim.trim(nome):gsub("%s+", "-")
+    local cartella = vim.fn.expand("~/Progetti/") .. nome
+    if vim.uv.fs_stat(cartella) then
+      return avviso("Esiste già la cartella " .. cartella, AVVISO, "Nuovo progetto")
+    end
+    vim.ui.select(MODELLI, { prompt = "Che tipo di progetto?", format_item = function(m) return m.nome end }, function(modello)
+      if not modello then return end
+      vim.fn.mkdir(cartella, "p")
+      local function scrivi(file, righe)
+        local testo = vim.tbl_map(function(r) return (r:gsub("%%s", function() return nome end)) end, righe)
+        vim.fn.writefile(testo, cartella .. "/" .. file)
+      end
+      scrivi("README.md", { "# %s", "", "Progetto creato con Neovim." })
+      for file, righe in pairs(modello.file) do scrivi(file, righe) end
+      vim.system({ "git", "init", "-q", "-b", "main" }, { cwd = cartella }):wait()
+      vim.fn.chdir(cartella)
+      vim.cmd("edit " .. vim.fn.fnameescape(cartella .. "/" .. modello.apri))
+      avviso(("Progetto creato in %s\nPer caricarlo su GitHub: Spazio G r"):format(cartella), INFO, "Nuovo progetto")
+    end)
+  end)
+end
+
+---------------------------------------------------------------------------
 -- Menu comandi e guida
 ---------------------------------------------------------------------------
 
