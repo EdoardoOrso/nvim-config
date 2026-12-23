@@ -53,6 +53,7 @@ M.voci = {
   { "<leader>sh", function() Snacks.picker.help() end, "Cerca nel manuale di Neovim", gruppo = "Cerca" },
 
   -- Codice
+  { "<F5>", s.esegui_file, "Esegui il file (salva e compila se serve)", gruppo = "Codice", modi = { "n", "i" } },
   { "gd", function() Snacks.picker.lsp_definitions() end, "Vai alla definizione", gruppo = "Codice" },
   { "<leader>cu", function() Snacks.picker.lsp_references() end, "Dove viene usato", gruppo = "Codice" },
   { "<leader>cs", function() Snacks.picker.lsp_symbols() end, "Funzioni e simboli del file", gruppo = "Codice" },

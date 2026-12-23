@@ -124,6 +124,7 @@ Nei menu di ricerca: scrivi per filtrare, usa le frecce per scegliere, `Invio` p
 
 | Tasti | Cosa fa |
 |---|---|
+| `F5` | **esegui il file**: salva, compila (C/C++) ed esegue in un terminale in basso. Funziona con C++, C, Python, JavaScript, Bash, Lua; i file HTML si aprono nel browser |
 | `gd` | vai alla definizione (dove è scritta la funzione o la variabile) |
 | `K` | documentazione della parola sotto il cursore |
 | `Spazio c d` | mostra l'errore della riga |

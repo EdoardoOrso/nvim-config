@@ -378,12 +378,54 @@ function M.nuovo_progetto()
 end
 
 ---------------------------------------------------------------------------
+-- Esegui il file (F5): salva, compila se serve ed esegue in un terminale in basso.
+-- Nei comandi, $1 è il nome del file e $2 il nome senza estensione.
+---------------------------------------------------------------------------
+local ESECUZIONE = {
+  cpp = 'g++ -std=c++20 -Wall -Wextra "$1" -o "$2" && "./$2"',
+  c = 'gcc -Wall -Wextra "$1" -o "$2" && "./$2"',
+  python = 'python3 "$1"',
+  javascript = 'node "$1"',
+  sh = 'bash "$1"',
+  lua = 'lua "$1"',
+}
+
+function M.esegui_file()
+  local file = vim.fn.expand("%:p")
+  if file == "" or vim.bo.buftype ~= "" then
+    return avviso("Apri prima un file da eseguire.", AVVISO, "Esegui")
+  end
+  vim.cmd("silent! write")
+  local tipo = vim.bo.filetype
+  if tipo == "html" then
+    vim.ui.open(file)
+    return avviso("Apro la pagina nel browser.", INFO, "Esegui")
+  end
+  local comando = ESECUZIONE[tipo]
+  if not comando then
+    return avviso(("Non so ancora come eseguire i file di tipo «%s».\nPosso farlo con: C++, C, Python, JavaScript, Bash, Lua, HTML."):format(tipo), AVVISO, "Esegui")
+  end
+  local script = table.concat({
+    'echo "▶ ' .. comando:gsub('"', "") .. '"', "echo",
+    comando,
+    "codice=$?", "echo",
+    'if [ $codice -eq 0 ]; then echo "✓ Programma terminato"; else echo "✗ Terminato con errore (codice $codice)"; fi',
+    "read -n1 -s -r -p 'Premi un tasto per chiudere…'",
+  }, "\n")
+  Snacks.terminal.open(
+    { "bash", "-c", script, "bash", vim.fn.expand("%:t"), vim.fn.expand("%:t:r") },
+    { cwd = vim.fn.expand("%:p:h"), win = { position = "bottom", height = 0.35 } }
+  )
+end
+
+---------------------------------------------------------------------------
 -- Menu comandi e guida
 ---------------------------------------------------------------------------
 
--- "<leader>gc" diventa "Spazio g c"
+-- "<leader>gc" diventa "Spazio g c", "<F5>" diventa "F5"
 local function leggibile(tasti)
   if tasti == "<leader><leader>" then return "Spazio Spazio" end
+  if tasti:match("^<F%d+>$") then return tasti:sub(2, -2) end
   local con_spazio = tasti:find("^<leader>") ~= nil
   local resto = tasti:gsub("^<leader>", "")
   local lettere = {}
