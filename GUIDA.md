@@ -1,0 +1,209 @@
+# Guida a Neovim
+
+Premi `q` per chiudere questa guida. La riapri quando vuoi con `Spazio ?` (oppure scrivendo `:Aiuto`).
+
+> **Le tre cose da ricordare**
+> 1. `Spazio Spazio` apre il **menu comandi**: scrivi cosa vuoi fare (es. "commit", "spiega", "cerca").
+> 2. Premi `Spazio` e **aspetta un attimo**: in basso compaiono tutti i tasti possibili.
+> 3. `Esc` ti riporta sempre alla modalità normale.
+
+## Le modalità
+
+Neovim ha diverse **modalità**: quella attiva è scritta in basso a sinistra.
+
+| Modalità | A cosa serve | Come entri | Come esci |
+|---|---|---|---|
+| NORMALE | muoverti e dare comandi | `Esc` | — |
+| SCRITTURA | scrivere testo | `i` (prima del cursore), `A` (fine riga), `o` (nuova riga) | `Esc` |
+| SELEZIONE | selezionare testo | `v` (caratteri), `V` (righe intere) | `Esc` |
+| COMANDO | comandi che iniziano con `:` | `:` | `Esc` o `Invio` |
+
+Funziona anche il **mouse**: clic per spostare il cursore, trascina per selezionare, rotella per scorrere.
+
+## Le basi (modalità NORMALE)
+
+| Tasti | Cosa fa |
+|---|---|
+| `Ctrl+S` | salva |
+| `Spazio q` | esci (chiede se salvare) |
+| `u` / `Ctrl+R` | annulla / ripeti |
+| `w a s d` (come Minecraft) o le frecce | su, sinistra, giù, destra |
+| `e` / `b` | parola successiva / precedente |
+| `gg` / `G` | inizio / fine del file |
+| `0` / `$` | inizio / fine della riga |
+| `xx` | taglia la riga |
+| `xd` | cancella un carattere |
+| `x` + direzione | cancella in quella direzione (es. `xs` = questa riga e quella sotto) |
+| `x` (con testo selezionato) | cancella la selezione |
+| `yy` | copia la riga |
+| `p` | incolla |
+| `.` | ripete l'ultima modifica |
+| `/parola` poi `Invio` | cerca nel file (`n` = risultato successivo, `Esc` = toglie l'evidenziazione) |
+| `gc` (con testo selezionato) o `gcc` | commenta o scommenta |
+| `>` / `<` (con testo selezionato) | sposta il rientro a destra / sinistra |
+| `Alt+j` / `Alt+k` | sposta la riga giù / su |
+| `za` | chiude o apre un blocco di codice |
+| `K` | mostra informazioni sulla parola sotto il cursore |
+
+Copia e incolla funzionano anche con le altre app.
+
+### Tasti WASD (stile Minecraft)
+
+`w a s d` muovono il cursore come in Minecraft. Per questo alcuni tasti di Vim sono cambiati:
+**cancellare** si fa con `x` (non `d`), le **parole** si saltano con `e` e `b`, per **scrivere** usi `i` o `A`.
+Le maiuscole `W A S D` e i tasti `h j k l` funzionano come sempre.
+Puoi spegnere o riaccendere i tasti WASD con `Spazio o k`: da spenti torna tutto come in Vim normale
+(e i tutorial che trovi online valgono di nuovo così come sono).
+
+## Il menu: tutto parte da Spazio
+
+| Tasti | Gruppo |
+|---|---|
+| `Spazio Spazio` | **Menu comandi** con ricerca |
+| `Spazio e` | Esplora file (pannello a sinistra) |
+| `Spazio f …` | File |
+| `Spazio / ` | Cerca un testo in tutto il progetto |
+| `Spazio s …` | Altre ricerche |
+| `Spazio c …` | Codice |
+| `Spazio g …` | Git |
+| `Spazio G …` | GitHub (G maiuscola) |
+| `Spazio a …` | Assistente AI (Claude) |
+| `Spazio t …` | Terminale |
+| `Spazio o …` | Opzioni |
+| `Spazio ?` | Questa guida |
+
+## File e ricerca
+
+| Tasti | Cosa fa |
+|---|---|
+| `Ctrl+P` o `Spazio f f` | trova un file scrivendo una parte del nome |
+| `Spazio f r` | file recenti |
+| `Spazio f p` | apri un progetto (da ~/Progetti e ~/Documenti) |
+| `Spazio e` | esplora file: `Invio` apre, `a` crea, `r` rinomina, `d` cancella, `?` mostra gli altri tasti |
+| `Spazio /` | cerca un testo in tutti i file del progetto |
+| `Shift+H` / `Shift+L` | file aperto precedente / successivo (le schede in alto) |
+| `Spazio ,` | elenco dei file aperti |
+| `Spazio f x` | chiudi il file corrente |
+| `Ctrl+h` / `Ctrl+l` | vai alla finestra a sinistra / destra (anche `Ctrl+j`, `Ctrl+k`) |
+
+Nei menu di ricerca: scrivi per filtrare, usa le frecce per scegliere, `Invio` per aprire, `Esc` per chiudere.
+
+## Programmare
+
+- **Colori del codice** ed **errori in tempo reale**: gli errori sono sottolineati e hanno una lettera a sinistra (`E` = errore, `A` = avviso).
+- **Completamento automatico**: mentre scrivi compare un elenco di suggerimenti. Scegli con `Tab` o con le frecce, conferma con `Invio`.
+- **Formattazione automatica** ogni volta che salvi (tranne le note Markdown).
+
+| Tasti | Cosa fa |
+|---|---|
+| `gd` | vai alla definizione (dove è scritta la funzione o la variabile) |
+| `K` | documentazione della parola sotto il cursore |
+| `Spazio c d` | mostra l'errore della riga |
+| `Spazio c D` | elenco di tutti gli errori |
+| `Spazio c a` | correzioni rapide proposte dall'editor |
+| `Spazio c r` | rinomina una variabile o funzione in tutto il progetto |
+| `Spazio c u` | dove viene usata una funzione |
+| `Spazio c f` | formatta il file adesso |
+| `Spazio c F` | attiva o disattiva la formattazione al salvataggio |
+
+## Assistente AI (Claude)
+
+La chat si apre **a destra** ed è Claude Code, che usa il tuo abbonamento. Claude vede il file aperto e il testo che selezioni.
+
+| Tasti | Cosa fa |
+|---|---|
+| `Spazio a a` | apri o chiudi la chat |
+| `Spazio a e` | **spiega** il codice (seleziona prima con `V`, altrimenti spiega tutto il file) |
+| `Spazio a m` | suggerisci **miglioramenti** |
+| `Spazio a c` | **correggi** gli errori (gli passa anche gli errori segnalati dall'editor) |
+| `Spazio a g` | **genera** codice: scrivi cosa ti serve |
+| `Spazio a d` | fai una **domanda** sul progetto |
+| `Spazio a s` | aggiungi alla chat il file o la selezione |
+| `Spazio a y` / `Spazio a n` | accetta / rifiuta la modifica proposta da Claude |
+| `Spazio a r` | riprendi una conversazione precedente |
+| `Ctrl+h` | dalla chat torna al codice (oppure fai clic sul codice) |
+
+Quando Claude vuole modificare un file, ti mostra **prima e dopo** affiancati: decidi tu se accettare.
+La prima volta che usi Claude in una cartella, ti chiede se ti fidi di quella cartella.
+
+## Git (salvare le versioni del progetto)
+
+| Tasti | Cosa fa |
+|---|---|
+| `Spazio g g` | **Lazygit**: tutto Git in una finestra (`?` mostra i tasti, `q` esce) |
+| `Spazio g s` | file modificati |
+| `Spazio g c` | **commit**: salva una versione con un messaggio |
+| `Spazio g p` | **push**: invia i commit su GitHub |
+| `Spazio g l` | **pull**: scarica le novità da GitHub |
+| `Spazio g n` | nuovo branch |
+| `Spazio g b` | cambia branch |
+| `Spazio g d` | differenze del file rispetto all'ultimo commit |
+| `]h` / `[h` | vai alla modifica successiva / precedente |
+| `Spazio g v` | anteprima della modifica sotto il cursore |
+| `Spazio g u` | annulla la modifica sotto il cursore |
+| `Spazio g L` | storia dei commit |
+| `Spazio g i` | inizializza Git in una cartella nuova |
+
+A sinistra dei numeri di riga vedi i segni di Git: verde = riga aggiunta, giallo = modificata, rosso = cancellata.
+
+## GitHub
+
+| Tasti | Cosa fa |
+|---|---|
+| `Spazio G r` | **crea un repository** su GitHub dalla cartella attuale (ti mostra i file prima di caricarli) |
+| `Spazio G l` | **collega** la cartella a un repository che esiste già |
+| `Spazio G c` | **scarica** uno dei tuoi repository in ~/Progetti |
+| `Spazio G p` | **crea una pull request** |
+| `Spazio G P` | vedi le pull request |
+| `Spazio G i` | vedi le issue |
+| `Spazio G o` | apri il file su GitHub nel browser |
+
+### Esempio: un progetto nuovo su GitHub
+1. Apri la cartella del progetto: `cd ~/Progetti/mio-progetto` e poi `nvim`.
+2. `Spazio G r` → conferma il nome → scegli Privato o Pubblico → controlla l'elenco dei file e premi `s`.
+3. Lavora sui file. Quando hai finito: `Spazio g c` (scrivi cosa hai fatto) e poi `Spazio g p`.
+
+### Esempio: una pull request
+1. `Spazio g n` → nome del branch (es. `nuovo-menu`).
+2. Modifica i file, poi `Spazio g c` per il commit.
+3. `Spazio G p` → titolo → descrizione. Il branch viene inviato e la pull request creata.
+
+## Terminale
+
+| Tasti | Cosa fa |
+|---|---|
+| `Ctrl+/` | apri o chiudi il terminale in basso |
+| `Spazio t f` | terminale fluttuante |
+
+## Opzioni
+
+| Tasti | Cosa fa |
+|---|---|
+| `Spazio o t` | cambia tema |
+| `Spazio o w` | a capo automatico |
+| `Spazio o s` | controllo ortografico (italiano e inglese) |
+| `Spazio o k` | tasti WASD (stile Minecraft) sì/no |
+| `Spazio o z` | modalità concentrazione (solo il codice) |
+| `Spazio o p` | plugin: aggiornali con `U` |
+| `Spazio o m` | strumenti dei linguaggi (Mason) |
+| `Spazio o h` | controllo di salute: verifica che tutto funzioni |
+
+## Funzioni utili che forse non conosci
+
+- **Annulla infinito**: puoi annullare anche dopo aver chiuso e riaperto un file. Con `Spazio s u` vedi tutta la storia delle modifiche.
+- **Cerca e sostituisci con anteprima**: `:%s/vecchio/nuovo/g` mostra il risultato mentre scrivi.
+- **Il file si riapre dove l'avevi lasciato.**
+- **Ricarica automatica**: se Claude o Git cambiano un file, l'editor lo aggiorna da solo.
+- **Le altre occorrenze** della parola sotto il cursore vengono evidenziate.
+- **Corso interattivo**: `Spazio h` apre il Tutor di Vim (30 minuti, in inglese). È il modo migliore per imparare i movimenti.
+- `Spazio k` cerca tra **tutte** le scorciatoie, anche quelle di Neovim.
+
+## Dove sono le impostazioni
+
+Sono tutte nella cartella `~/.config/nvim` (le apri con `Spazio f c`):
+
+- `lua/config/tasti.lua`: le scorciatoie e il menu;
+- `lua/config/opzioni.lua`: le impostazioni;
+- `lua/plugins/`: i plugin, divisi per argomento.
+
+Dal terminale puoi scrivere `vim`, `vi` o `nvim`: si apre sempre Neovim.
