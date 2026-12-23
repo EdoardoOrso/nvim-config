@@ -47,6 +47,29 @@ Funziona anche il **mouse**: clic per spostare il cursore, trascina per selezion
 
 Copia e incolla funzionano anche con le altre app.
 
+### Scorciatoie come in VS Code
+
+Funzionano in ogni modalità, anche mentre scrivi:
+
+| Tasti | Cosa fa |
+|---|---|
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | copia / taglia / incolla |
+| `Ctrl+Z` / `Ctrl+Y` | annulla / ripeti |
+| `Ctrl+A` | seleziona tutto |
+| `Shift + frecce` | seleziona; se poi scrivi, sostituisci il testo selezionato |
+| `Ctrl+/` | commenta o scommenta la riga (o le righe selezionate) |
+| `Alt + ↑ / ↓` | sposta la riga su / giù |
+| `Tab` / `Shift+Tab` (con testo selezionato) | aumenta / diminuisci il rientro |
+| `Ctrl+Backspace` | cancella la parola prima del cursore |
+| `Ctrl+F` | cerca nel file |
+| `Ctrl+P` | trova un file |
+| `Ctrl+B` | esplora file |
+| `` Ctrl+` `` | terminale |
+| `F1` | menu comandi |
+
+Le parentesi e le virgolette si chiudono da sole. Mentre scrivi compaiono i suggerimenti:
+il primo è già scelto (lo vedi in grigio nel testo), `Tab` o `Invio` lo accettano, le frecce ne scelgono un altro, `Esc` li chiude.
+
 ### Tasti WASD (stile Minecraft)
 
 `w a s d` muovono il cursore come in Minecraft. Per questo alcuni tasti di Vim sono cambiati:
@@ -68,6 +91,7 @@ Puoi spegnere o riaccendere i tasti WASD con `Spazio o k`: da spenti torna tutto
 | `Spazio g …` | Git |
 | `Spazio G …` | GitHub (G maiuscola) |
 | `Spazio a …` | Assistente AI (Claude) |
+| `Spazio n …` | Note di Obsidian |
 | `Spazio t …` | Terminale |
 | `Spazio o …` | Opzioni |
 | `Spazio ?` | Questa guida |
@@ -79,6 +103,7 @@ Puoi spegnere o riaccendere i tasti WASD con `Spazio o k`: da spenti torna tutto
 | `Ctrl+P` o `Spazio f f` | trova un file scrivendo una parte del nome |
 | `Spazio f r` | file recenti |
 | `Spazio f p` | apri un progetto (da ~/Progetti e ~/Documenti) |
+| `Spazio f l` | **riprendi da dove eri rimasto**: riapre i file dell'ultima volta in questa cartella (nella schermata iniziale: `u`) |
 | `Spazio e` | esplora file: `Invio` apre, `a` crea, `r` rinomina, `d` cancella, `?` mostra gli altri tasti |
 | `Spazio /` | cerca un testo in tutti i file del progetto |
 | `Shift+H` / `Shift+L` | file aperto precedente / successivo (le schede in alto) |
@@ -168,11 +193,27 @@ A sinistra dei numeri di riga vedi i segni di Git: verde = riga aggiunta, giallo
 2. Modifica i file, poi `Spazio g c` per il commit.
 3. `Spazio G p` → titolo → descrizione. Il branch viene inviato e la pull request creata.
 
+## Note di Obsidian
+
+Neovim conosce il tuo vault (`~/Documenti/Obsidian Vault`), da qualunque cartella lo apri.
+I file Markdown si vedono formattati (titoli, tabelle, elenchi); la riga su cui stai scrivendo torna testo normale.
+
+| Tasti | Cosa fa |
+|---|---|
+| `Spazio n f` | trova una nota per nome |
+| `Spazio n s` | cerca un testo dentro tutte le note |
+| `Spazio n n` | nuova nota (va in `Inbox`, il titolo diventa il nome del file) |
+| `Spazio n b` | quali note collegano a questa |
+| `Spazio n o` | apri la nota nell'app Obsidian |
+| `Invio` su un `[[collegamento]]` | apre la nota collegata |
+
+Scrivendo `[[` compaiono i suggerimenti con i nomi delle note. Le proprietà in cima alle note non vengono mai modificate.
+
 ## Terminale
 
 | Tasti | Cosa fa |
 |---|---|
-| `Ctrl+/` | apri o chiudi il terminale in basso |
+| `` Ctrl+` `` o `Spazio t t` | apri o chiudi il terminale in basso |
 | `Spazio t f` | terminale fluttuante |
 
 ## Opzioni

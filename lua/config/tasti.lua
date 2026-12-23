@@ -33,6 +33,8 @@ M.voci = {
   { "<leader>ff", function() Snacks.picker.files() end, "Trova file per nome", gruppo = "File" },
   { "<leader>fr", function() Snacks.picker.recent() end, "File aperti di recente", gruppo = "File" },
   { "<leader>fp", function() Snacks.picker.projects() end, "Apri un progetto", gruppo = "File" },
+  { "<leader>fl", function() require("persistence").load() end, "Riprendi da dove eri rimasto", gruppo = "File" },
+  { "<leader>fL", function() require("persistence").select() end, "Scegli una sessione salvata", gruppo = "File" },
   { "<leader>fn", cmd("enew"), "Nuovo file", gruppo = "File" },
   { "<leader>fs", cmd("write"), "Salva", gruppo = "File" },
   { "<leader>fR", function() Snacks.rename.rename_file() end, "Rinomina il file corrente", gruppo = "File" },
@@ -99,6 +101,13 @@ M.voci = {
   { "<leader>ar", cmd("ClaudeCode --resume"), "Riprendi una conversazione", gruppo = "AI" },
   { "<leader>aM", cmd("ClaudeCodeSelectModel"), "Scegli il modello", gruppo = "AI" },
 
+  -- Note di Obsidian (vault ~/Documenti/Obsidian Vault)
+  { "<leader>nf", cmd("Obsidian quick_switch"), "Trova una nota", gruppo = "Note" },
+  { "<leader>ns", cmd("Obsidian search"), "Cerca un testo nelle note", gruppo = "Note" },
+  { "<leader>nn", cmd("Obsidian new"), "Nuova nota (in Inbox)", gruppo = "Note" },
+  { "<leader>nb", cmd("Obsidian backlinks"), "Note che collegano a questa", gruppo = "Note" },
+  { "<leader>no", cmd("Obsidian open"), "Apri la nota nell'app Obsidian", gruppo = "Note" },
+
   -- Terminale
   { "<leader>tt", function() Snacks.terminal() end, "Terminale in basso", gruppo = "Terminale" },
   { "<leader>tf", function() Snacks.terminal(nil, { win = { position = "float" } }) end, "Terminale fluttuante", gruppo = "Terminale" },
@@ -124,8 +133,9 @@ local map = vim.keymap.set
 map({ "n", "i", "x" }, "<C-s>", "<cmd>write<cr><esc>", { desc = "Salva" })
 map("n", "<C-p>", function() Snacks.picker.files() end, { desc = "Trova file" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Togli l'evidenziazione della ricerca" })
-map({ "n", "t" }, "<C-/>", function() Snacks.terminal() end, { desc = "Terminale" })
-map({ "n", "t" }, "<C-_>", function() Snacks.terminal() end, { desc = "Terminale" })
+-- Dentro il terminale Ctrl+/ lo chiude (nel codice Ctrl+/ commenta, vedi vscode.lua)
+map("t", "<C-/>", function() Snacks.terminal() end, { desc = "Chiudi il terminale" })
+map("t", "<C-_>", function() Snacks.terminal() end, { desc = "Chiudi il terminale" })
 
 -- Spostarsi tra le finestre con Ctrl + h/j/k/l (sinistra, giù, su, destra)
 map("n", "<C-h>", "<C-w>h", { desc = "Finestra a sinistra" })

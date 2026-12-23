@@ -29,6 +29,7 @@ return {
         enabled = true,
         preset = {
           keys = {
+            { icon = "\u{f0e2} ", key = "u", desc = "Riprendi da dove eri rimasto", action = function() require("persistence").load() end },
             { icon = "\u{f016} ", key = "f", desc = "Trova file", action = function() Snacks.picker.files() end },
             { icon = "\u{f067} ", key = "n", desc = "Nuovo file", action = ":ene | startinsert" },
             { icon = "\u{f017} ", key = "r", desc = "File recenti", action = function() Snacks.picker.recent() end },

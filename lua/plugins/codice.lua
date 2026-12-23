@@ -75,16 +75,19 @@ return {
     version = "1.*",
     event = { "InsertEnter", "CmdlineEnter" },
     opts = {
-      -- Frecce o Tab per scegliere, Invio per confermare, Esc per chiudere
+      -- Come VS Code: il primo suggerimento è già scelto, Tab o Invio lo accettano,
+      -- le frecce cambiano scelta, Esc chiude, Ctrl+Spazio mostra i suggerimenti
       keymap = {
         preset = "enter",
-        ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
-        ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+        ["<Tab>"] = { "accept", "snippet_forward", "fallback" },
+        ["<S-Tab>"] = { "snippet_backward", "fallback" },
+        ["<Esc>"] = { "hide", "fallback" },
       },
       appearance = { nerd_font_variant = "mono" },
       completion = {
-        list = { selection = { preselect = false, auto_insert = true } },
+        list = { selection = { preselect = true, auto_insert = false } },
         documentation = { auto_show = true, auto_show_delay_ms = 300 },
+        ghost_text = { enabled = true }, -- anteprima in grigio del suggerimento scelto
       },
       signature = { enabled = true }, -- mostra i parametri delle funzioni mentre scrivi
       sources = { default = { "lsp", "path", "snippets", "buffer" } },

@@ -93,6 +93,7 @@ return {
         { "<leader>G", group = "GitHub" },
         { "<leader>a", group = "AI (Claude)" },
         { "<leader>t", group = "Terminale" },
+        { "<leader>n", group = "Note (Obsidian)" },
         { "<leader>o", group = "Opzioni" },
       },
     },
