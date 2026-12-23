@@ -3,6 +3,7 @@
 --
 -- Le funzioni che Vim dava a questi tasti si spostano:
 --   cancella/taglia     x  (xx = riga intera, x + direzione, x sulla selezione)
+--                       X = riga intera, Canc = carattere, Backspace = carattere prima
 --   parola avanti/dietro e / b
 --   scrivere            i (prima del cursore) o A (a fine riga)
 -- Le maiuscole W A S D restano quelle di Vim. Si spegne/accende con Spazio o k.
@@ -24,6 +25,9 @@ local function accendi()
   end
   vim.keymap.set("n", "x", "d", { desc = "Cancella (+ direzione)" })
   vim.keymap.set("n", "xx", "dd", { desc = "Cancella la riga" })
+  vim.keymap.set("n", "X", "dd", { desc = "Cancella la riga" })
+  vim.keymap.set("n", "<BS>", "X", { desc = "Cancella il carattere prima" })
+  -- Canc (Delete) cancella già il carattere sotto il cursore: è il comportamento normale di Vim
 end
 
 local function spegni()
@@ -32,6 +36,8 @@ local function spegni()
   end
   pcall(vim.keymap.del, "n", "x")
   pcall(vim.keymap.del, "n", "xx")
+  pcall(vim.keymap.del, "n", "X")
+  pcall(vim.keymap.del, "n", "<BS>")
 end
 
 function M.avvio()

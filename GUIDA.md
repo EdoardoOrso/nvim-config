@@ -31,8 +31,10 @@ Funziona anche il **mouse**: clic per spostare il cursore, trascina per selezion
 | `e` / `b` | parola successiva / precedente |
 | `gg` / `G` | inizio / fine del file |
 | `0` / `$` | inizio / fine della riga |
-| `xx` | taglia la riga |
-| `xd` | cancella un carattere |
+| `Canc` | cancella il carattere sotto il cursore |
+| `Backspace` | cancella il carattere prima del cursore |
+| `X` (Shift+x) oppure `xx` | cancella (taglia) la riga intera |
+| `xd` | cancella un carattere (come `Canc`) |
 | `x` + direzione | cancella in quella direzione (es. `xs` = questa riga e quella sotto) |
 | `x` (con testo selezionato) | cancella la selezione |
 | `yy` | copia la riga |
