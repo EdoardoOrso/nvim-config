@@ -156,7 +156,7 @@ end
 
 function M.github.clona()
   avviso("Carico l'elenco dei tuoi repository…", INFO, "GitHub")
-  vim.system({ "gh", "repo", "list", "--limit", "200", "--json", "nameWithOwner,description,isPrivate" }, { text = true }, function(r)
+  vim.system({ "gh", "repo", "list", "--limit", "200", "--json", "nameWithOwner,description,isPrivate,primaryLanguage" }, { text = true }, function(r)
     vim.schedule(function()
       if r.code ~= 0 then return avviso(r.stderr or "Errore", ERRORE, "GitHub") end
       local voci = {}
@@ -164,10 +164,11 @@ function M.github.clona()
         voci[#voci + 1] = {
           text = repo.nameWithOwner .. " " .. (repo.description or ""),
           nome = repo.nameWithOwner, descr = repo.description or "", privato = repo.isPrivate,
+          lingua = type(repo.primaryLanguage) == "table" and repo.primaryLanguage.name or nil,
         }
       end
       Snacks.picker.pick({
-        title = "Quale repository vuoi scaricare in ~/Progetti?",
+        title = "Quale repository vuoi scaricare in Progetti informatici?",
         items = voci,
         layout = "select",
         format = function(v)
@@ -176,13 +177,25 @@ function M.github.clona()
         confirm = function(picker, v)
           picker:close()
           if not v then return end
-          local dest = vim.fn.expand("~/Progetti/") .. v.nome:match("[^/]+$")
-          if vim.uv.fs_stat(dest) then
-            return avviso("La cartella " .. dest .. " esiste già.", AVVISO, "GitHub")
+          -- va in ~/Progetti informatici/<Linguaggio>/<nome>: il linguaggio indicato da GitHub è il primo della lista
+          local P = require("config.progetti")
+          local rilevato = P.linguaggio_da_github(v.lingua)
+          local scelte = {}
+          for _, L in ipairs(P.LINGUAGGI) do
+            if L.nome == rilevato then table.insert(scelte, 1, L.nome) else scelte[#scelte + 1] = L.nome end
           end
-          esegui({ "gh", "repo", "clone", v.nome, dest }, "Scarico " .. v.nome, function()
-            vim.cmd.cd(dest)
-            Snacks.explorer()
+          vim.ui.select(scelte, {
+            prompt = "In quale cartella di linguaggio lo metto?",
+            format_item = function(n) return n == rilevato and (n .. "   (indicato da GitHub)") or n end,
+          }, function(lingua)
+            if not lingua then return end
+            local dest = P.RADICE .. "/" .. lingua .. "/" .. v.nome:match("[^/]+$")
+            if vim.uv.fs_stat(dest) then
+              avviso("Il progetto c'è già: lo apro senza cambiare niente.", INFO, "GitHub")
+              return P.apri(dest)
+            end
+            vim.fn.mkdir(vim.fs.dirname(dest), "p")
+            esegui({ "gh", "repo", "clone", v.nome, dest }, "Scarico " .. v.nome, function() P.apri(dest) end)
           end)
         end,
       })
@@ -319,75 +332,24 @@ function M.ai.aggiungi()
 end
 
 ---------------------------------------------------------------------------
--- Nuovo progetto (in ~/Progetti). Nei file, %s diventa il nome del progetto
----------------------------------------------------------------------------
-local MODELLI = {
-  { nome = "Vuoto", apri = "README.md", file = {} },
-  {
-    nome = "Python", apri = "main.py",
-    file = {
-      ["main.py"] = { "def main():", '    print("Ciao da %s!")', "", "", 'if __name__ == "__main__":', "    main()" },
-      [".gitignore"] = { "__pycache__/", ".venv/" },
-    },
-  },
-  {
-    nome = "C++", apri = "main.cpp",
-    file = {
-      ["main.cpp"] = { "#include <iostream>", "", "int main() {", '    std::cout << "Ciao da %s!" << std::endl;', "    return 0;", "}" },
-      [".gitignore"] = { "build/", "*.o", "main" },
-    },
-  },
-  {
-    nome = "Web (HTML, CSS, JavaScript)", apri = "index.html",
-    file = {
-      ["index.html"] = {
-        "<!doctype html>", '<html lang="it">', "<head>", '  <meta charset="utf-8">',
-        '  <meta name="viewport" content="width=device-width, initial-scale=1">', "  <title>%s</title>",
-        '  <link rel="stylesheet" href="style.css">', "</head>", "<body>", "  <h1>Ciao da %s!</h1>",
-        '  <script src="script.js"></script>', "</body>", "</html>",
-      },
-      ["style.css"] = { "body {", "  font-family: system-ui, sans-serif;", "  margin: 2rem;", "}" },
-      ["script.js"] = { 'console.log("Ciao da %s!");' },
-    },
-  },
-}
-
-function M.nuovo_progetto()
-  Snacks.input({ prompt = "Nome del nuovo progetto" }, function(nome)
-    if not nome or vim.trim(nome) == "" then return end
-    nome = vim.trim(nome):gsub("%s+", "-")
-    local cartella = vim.fn.expand("~/Progetti/") .. nome
-    if vim.uv.fs_stat(cartella) then
-      return avviso("Esiste già la cartella " .. cartella, AVVISO, "Nuovo progetto")
-    end
-    vim.ui.select(MODELLI, { prompt = "Che tipo di progetto?", format_item = function(m) return m.nome end }, function(modello)
-      if not modello then return end
-      vim.fn.mkdir(cartella, "p")
-      local function scrivi(file, righe)
-        local testo = vim.tbl_map(function(r) return (r:gsub("%%s", function() return nome end)) end, righe)
-        vim.fn.writefile(testo, cartella .. "/" .. file)
-      end
-      scrivi("README.md", { "# %s", "", "Progetto creato con Neovim." })
-      for file, righe in pairs(modello.file) do scrivi(file, righe) end
-      vim.system({ "git", "init", "-q", "-b", "main" }, { cwd = cartella }):wait()
-      vim.fn.chdir(cartella)
-      vim.cmd("edit " .. vim.fn.fnameescape(cartella .. "/" .. modello.apri))
-      avviso(("Progetto creato in %s\nPer caricarlo su GitHub: Spazio G r"):format(cartella), INFO, "Nuovo progetto")
-    end)
-  end)
-end
-
----------------------------------------------------------------------------
 -- Esegui il file (F5): salva, compila se serve ed esegue in un terminale in basso.
--- Nei comandi, $1 è il nome del file e $2 il nome senza estensione.
+-- Nei comandi, $1 è il nome del file, $2 il nome senza estensione e $3 la cartella
+-- build/ del progetto, dove finiscono i file prodotti dalla compilazione (.o, eseguibili, .class).
 ---------------------------------------------------------------------------
 local ESECUZIONE = {
-  cpp = 'g++ -std=c++20 -Wall -Wextra "$1" -o "$2" && "./$2"',
-  c = 'gcc -Wall -Wextra "$1" -o "$2" && "./$2"',
-  python = 'python3 "$1"',
-  javascript = 'node "$1"',
-  sh = 'bash "$1"',
-  lua = 'lua "$1"',
+  cpp = { 'g++ -std=c++20 -Wall -Wextra -c "$1" -o "$3/$2.o" && g++ "$3/$2.o" -o "$3/$2" && "$3/$2"', serve = "g++", pacchetto = "gcc" },
+  c = { 'gcc -Wall -Wextra -c "$1" -o "$3/$2.o" && gcc "$3/$2.o" -o "$3/$2" && "$3/$2"', serve = "gcc", pacchetto = "gcc" },
+  java = { 'javac -d "$3" -sourcepath . "$1" && java -cp "$3" "$2"', serve = "javac", pacchetto = "jdk-openjdk" },
+  rust = { 'rustc --edition 2021 "$1" -o "$3/$2" && "$3/$2"', serve = "rustc", pacchetto = "rust" },
+  go = {
+    'if [ -f go.mod ]; then go build -o "$3/$2" .; else go build -o "$3/$2" "$1"; fi && "$3/$2"',
+    serve = "go", pacchetto = "go",
+  },
+  python = { 'python3 "$1"', serve = "python3", pacchetto = "python" },
+  javascript = { 'node "$1"', serve = "node", pacchetto = "nodejs" },
+  typescript = { 'node "$1"', serve = "node", pacchetto = "nodejs" }, -- Node legge già TypeScript
+  sh = { 'bash "$1"' },
+  lua = { 'lua "$1"', serve = "lua", pacchetto = "lua" },
 }
 
 function M.esegui_file()
@@ -401,19 +363,29 @@ function M.esegui_file()
     vim.ui.open(file)
     return avviso("Apro la pagina nel browser.", INFO, "Esegui")
   end
-  local comando = ESECUZIONE[tipo]
-  if not comando then
-    return avviso(("Non so ancora come eseguire i file di tipo «%s».\nPosso farlo con: C++, C, Python, JavaScript, Bash, Lua, HTML."):format(tipo), AVVISO, "Esegui")
+  local voce = ESECUZIONE[tipo]
+  if not voce then
+    return avviso(("Non so ancora come eseguire i file di tipo «%s».\nPosso farlo con: C, C++, Java, Python, JavaScript, TypeScript, Rust, Go, Lua, Bash, HTML."):format(tipo), AVVISO, "Esegui")
   end
+  if voce.serve and vim.fn.executable(voce.serve) == 0 then
+    return avviso(("Per eseguire questo file serve «%s», che non è installato.\nPer installarlo, nel terminale scrivi:\n\n  sudo pacman -S %s"):format(voce.serve, voce.pacchetto or voce.serve), AVVISO, "Esegui")
+  end
+  local comando = voce[1]
+  local build = require("config.progetti").cartella_build(file)
+  local compila = comando:find("$3", 1, true) ~= nil
+  if compila then vim.fn.mkdir(build, "p") end
   local script = table.concat({
-    'echo "▶ ' .. comando:gsub('"', "") .. '"', "echo",
+    "echo " .. vim.fn.shellescape(compila
+      and ("▶ Compilo ed eseguo %s   (i file prodotti vanno in %s)"):format(vim.fn.expand("%:t"), vim.fn.fnamemodify(build, ":~"))
+      or ("▶ Eseguo %s"):format(vim.fn.expand("%:t"))),
+    "echo",
     comando,
     "codice=$?", "echo",
     'if [ $codice -eq 0 ]; then echo "✓ Programma terminato"; else echo "✗ Terminato con errore (codice $codice)"; fi',
     "read -n1 -s -r -p 'Premi un tasto per chiudere…'",
   }, "\n")
   Snacks.terminal.open(
-    { "bash", "-c", script, "bash", vim.fn.expand("%:t"), vim.fn.expand("%:t:r") },
+    { "bash", "-c", script, "bash", vim.fn.expand("%:t"), vim.fn.expand("%:t:r"), build },
     { cwd = vim.fn.expand("%:p:h"), win = { position = "bottom", height = 0.35 } }
   )
 end

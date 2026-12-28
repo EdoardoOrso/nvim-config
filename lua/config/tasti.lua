@@ -2,6 +2,7 @@
 -- Ogni voce: { tasti, azione, descrizione, gruppo = "...", modi = ... }
 -- Le stesse voci compaiono nel menu comandi (Spazio Spazio) e nei suggerimenti in basso.
 local s = require("config.strumenti")
+local P = require("config.progetti")
 local function cmd(c) return function() vim.cmd(c) end end
 local function gs(f, ...)
   local args = { ... }
@@ -32,12 +33,13 @@ M.voci = {
   { "<leader>e", function() Snacks.explorer() end, "Esplora file (pannello laterale)", gruppo = "File" },
   { "<leader>ff", function() Snacks.picker.files() end, "Trova file per nome", gruppo = "File" },
   { "<leader>fr", function() Snacks.picker.recent() end, "File aperti di recente", gruppo = "File" },
-  { "<leader>fp", function() Snacks.picker.projects() end, "Apri un progetto", gruppo = "File" },
-  { "<leader>fN", s.nuovo_progetto, "Nuovo progetto (in ~/Progetti)", gruppo = "File" },
+  { "<leader>fp", function() P.scegli_progetto() end, "Apri un progetto", gruppo = "File" },
+  { "<leader>fN", function() P.nuovo_progetto() end, "Nuovo progetto (scegli linguaggio e nome)", gruppo = "File" },
+  { "<leader>fP", function() Snacks.explorer({ cwd = P.RADICE }) end, "Cartella Progetti informatici", gruppo = "File" },
   { "<leader>fl", function() require("persistence").load() end, "Riprendi da dove eri rimasto", gruppo = "File" },
   { "<leader>fL", function() require("persistence").select() end, "Scegli una sessione salvata", gruppo = "File" },
-  { "<leader>fn", cmd("enew"), "Nuovo file", gruppo = "File" },
-  { "<leader>fs", cmd("write"), "Salva", gruppo = "File" },
+  { "<leader>fn", function() P.nuovo_file() end, "Nuovo file (nella cartella giusta)", gruppo = "File" },
+  { "<leader>fs", function() vim.api.nvim_feedkeys(vim.keycode(P.tasti_salva()), "n", false) end, "Salva", gruppo = "File" },
   { "<leader>fR", function() Snacks.rename.rename_file() end, "Rinomina il file corrente", gruppo = "File" },
   { "<leader>fx", function() Snacks.bufdelete() end, "Chiudi il file corrente", gruppo = "File" },
   { "<leader>,", function() Snacks.picker.buffers() end, "Passa a un altro file aperto", gruppo = "File" },
@@ -134,7 +136,8 @@ end
 
 -- Scorciatoie comode (non compaiono nel menu, sono nella guida)
 local map = vim.keymap.set
-map({ "n", "i", "x" }, "<C-s>", "<cmd>write<cr><esc>", { desc = "Salva" })
+-- Ctrl+S salva; se il file non ha ancora un nome, lo chiede e lo mette nel progetto giusto
+map({ "n", "i", "x" }, "<C-s>", P.tasti_salva, { expr = true, desc = "Salva" })
 map("n", "<C-p>", function() Snacks.picker.files() end, { desc = "Trova file" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Togli l'evidenziazione della ricerca" })
 -- Dentro il terminale Ctrl+/ lo chiude (nel codice Ctrl+/ commenta, vedi vscode.lua)

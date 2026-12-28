@@ -104,8 +104,10 @@ Puoi spegnere o riaccendere i tasti WASD con `Spazio o k`: da spenti torna tutto
 |---|---|
 | `Ctrl+P` o `Spazio f f` | trova un file scrivendo una parte del nome |
 | `Spazio f r` | file recenti |
-| `Spazio f p` | apri un progetto (da ~/Progetti e ~/Documenti) |
-| `Spazio f N` | **nuovo progetto** in ~/Progetti: scegli il tipo (vuoto, Python, C++, Web) e trovi già i file di partenza (nella schermata iniziale: `N`) |
+| `Spazio f N` | **nuovo progetto**: scegli il linguaggio e scrivi il nome (nella schermata iniziale: `N`) |
+| `Spazio f n` | **nuovo file**, salvato subito nella cartella giusta (nella schermata iniziale: `n`) |
+| `Spazio f p` | **apri un progetto**: tutti i tuoi progetti, i più recenti in alto (nella schermata iniziale: `p`) |
+| `Spazio f P` | apri la cartella Progetti informatici nel pannello dei file |
 | `Spazio f l` | **riprendi da dove eri rimasto**: riapre i file dell'ultima volta in questa cartella (nella schermata iniziale: `u`) |
 | `Spazio e` | esplora file: `Invio` apre, `a` crea, `r` rinomina, `d` cancella, `?` mostra gli altri tasti |
 | `Spazio /` | cerca un testo in tutti i file del progetto |
@@ -116,6 +118,29 @@ Puoi spegnere o riaccendere i tasti WASD con `Spazio o k`: da spenti torna tutto
 
 Nei menu di ricerca: scrivi per filtrare, usa le frecce per scegliere, `Invio` per aprire, `Esc` per chiudere.
 
+## Progetti informatici (organizzati per linguaggio)
+
+Ogni progetto ha la sua cartella, dentro la cartella del suo linguaggio:
+
+```
+~/Progetti informatici/
+├── Python/calcolatrice/   main.py, README.md
+├── C/programma/           main.c, build/ (main.o e il programma)
+├── C++/gioco/             main.cpp, build/
+└── Java/ JavaScript/ TypeScript/ Rust/ Go/ Lua/ Web/
+```
+
+- **Nuovo progetto** (`Spazio f N`): scegli il linguaggio, scrivi il nome e premi `Invio`. Neovim crea la cartella (e quella del linguaggio, se manca), un file di partenza che stampa "Ciao", il README e Git, poi entra nella cartella. Se il progetto esiste già lo apre **senza cambiare niente**.
+- **Riaprire un progetto** (`Spazio f p`): scrivi una parte del nome, poi `Invio`. Riapre l'ultimo file su cui stavi lavorando. A destra vedi l'anteprima del README. Ci sono anche i vecchi progetti di `~/Progetti`, che restano dove sono.
+- **Nuovo file** (`Spazio f n`): scrivi il nome, ad esempio `nemico.cpp`.
+  - Se sei in un progetto, il file va nella cartella del file che hai aperto (oppure nella cartella principale del progetto). Senza estensione usa quella del progetto (`nemico` diventa `nemico.cpp`); con una `/` crei anche le sottocartelle (`src/mappa.cpp`).
+  - Se il file è di un altro linguaggio (un `.py` in un progetto C++), ti chiede se metterlo lì o in un progetto Python.
+  - Se non sei in un progetto, riconosce il linguaggio dall'estensione (o te lo chiede) e ti fa scegliere il progetto. La prima scelta, già selezionata, è un **progetto nuovo con lo stesso nome del file**: basta premere `Invio`.
+- **Ctrl+S su un file senza nome** (ad esempio dopo `:enew`): chiede il nome e lo salva al posto giusto, come sopra.
+- Se apri un file di codice nuovo fuori dai progetti (ad esempio `vim prova.py` in Scaricati), Neovim ti chiede se metterlo in Progetti informatici o lasciarlo lì.
+- Quando esegui un programma con `Spazio r`, i file prodotti dalla compilazione (`.o`, il programma, i `.class` di Java) finiscono in `build/`, nella cartella principale del progetto. Git li ignora.
+- Neovim non sposta, non rinomina e non cancella mai i progetti: crea solo cartelle e file nuovi.
+
 ## Programmare
 
 - **Colori del codice** ed **errori in tempo reale**: gli errori sono sottolineati e hanno una lettera a sinistra (`E` = errore, `A` = avviso).
@@ -124,7 +149,7 @@ Nei menu di ricerca: scrivi per filtrare, usa le frecce per scegliere, `Invio` p
 
 | Tasti | Cosa fa |
 |---|---|
-| `Spazio r`, `Ctrl+Invio` o `F5` | **esegui il file**: salva, compila (C/C++) ed esegue in un terminale in basso. Funziona con C++, C, Python, JavaScript, Bash, Lua; i file HTML si aprono nel browser |
+| `Spazio r`, `Ctrl+Invio` o `F5` | **esegui il file**: salva, compila se serve (C, C++, Java, Go, Rust: i file prodotti vanno in `build/`) ed esegue in un terminale in basso. Funziona anche con Python, JavaScript, TypeScript, Lua e Bash; i file HTML si aprono nel browser |
 | `gd` | vai alla definizione (dove è scritta la funzione o la variabile) |
 | `K` | documentazione della parola sotto il cursore |
 | `Spazio c d` | mostra l'errore della riga |
@@ -181,14 +206,14 @@ A sinistra dei numeri di riga vedi i segni di Git: verde = riga aggiunta, giallo
 |---|---|
 | `Spazio G r` | **crea un repository** su GitHub dalla cartella attuale (ti mostra i file prima di caricarli) |
 | `Spazio G l` | **collega** la cartella a un repository che esiste già |
-| `Spazio G c` | **scarica** uno dei tuoi repository in ~/Progetti |
+| `Spazio G c` | **scarica** uno dei tuoi repository in Progetti informatici, nella cartella del suo linguaggio (quello indicato da GitHub è il primo della lista) |
 | `Spazio G p` | **crea una pull request** |
 | `Spazio G P` | vedi le pull request |
 | `Spazio G i` | vedi le issue |
 | `Spazio G o` | apri il file su GitHub nel browser |
 
 ### Esempio: un progetto nuovo su GitHub
-1. Apri la cartella del progetto: `cd ~/Progetti/mio-progetto` e poi `nvim`.
+1. Apri il progetto: `Spazio f p` e scegli il progetto (oppure crealo con `Spazio f N`).
 2. `Spazio G r` → conferma il nome → scegli Privato o Pubblico → controlla l'elenco dei file e premi `s`.
 3. Lavora sui file. Quando hai finito: `Spazio g c` (scrivi cosa hai fatto) e poi `Spazio g p`.
 
@@ -249,6 +274,7 @@ Sono tutte nella cartella `~/.config/nvim` (le apri con `Spazio f c`):
 
 - `lua/config/tasti.lua`: le scorciatoie e il menu;
 - `lua/config/opzioni.lua`: le impostazioni;
+- `lua/config/progetti.lua`: i progetti e i file organizzati per linguaggio;
 - `lua/plugins/`: i plugin, divisi per argomento.
 
 Dal terminale puoi scrivere `vim`, `vi` o `nvim`: si apre sempre Neovim.

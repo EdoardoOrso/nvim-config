@@ -5,6 +5,7 @@ local linguaggi = {
   "c", "cpp", "python", "javascript", "typescript", "tsx", "html", "css", "scss", "json",
   "bash", "markdown", "markdown_inline", "lua", "vim", "vimdoc", "query", "regex",
   "yaml", "toml", "gitcommit", "git_rebase", "diff", "make", "cmake",
+  "java", "go", "gomod", "rust",
 }
 
 -- Server che controllano gli errori (nomi di nvim-lspconfig)

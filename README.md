@@ -9,6 +9,9 @@ La mia configurazione di Neovim: un editor moderno nel terminale, con menu e com
 - **Scorciatoie come VS Code**: `Ctrl+C/X/V/Z/Y/A`, `Shift + frecce`, `Ctrl+/`, `Ctrl+P`, `Ctrl+B`
 - **Programmazione**: errori in tempo reale, completamento automatico, formattazione al salvataggio
   (C/C++, Python, JavaScript/TypeScript, HTML/CSS, Bash, Markdown)
+- **Progetti organizzati per linguaggio** in `~/Progetti informatici/<Linguaggio>/<progetto>/`:
+  nuovo progetto (`Spazio f N`), nuovo file nella cartella giusta (`Spazio f n`), apri un progetto (`Spazio f p`);
+  i file compilati vanno in `build/`
 - **Git e GitHub**: Lazygit, commit, push, pull, branch, creare repository e pull request
 - **Claude Code** in un pannello laterale: spiega, migliora, correggi, genera codice
 - **Note di Obsidian**, Markdown formattato, sessioni, esplora file, terminale integrato
@@ -22,7 +25,8 @@ La guida completa delle scorciatoie è in [GUIDA.md](GUIDA.md) (dentro Neovim: `
 | `init.lua` | punto di partenza |
 | `lua/config/opzioni.lua` | impostazioni dell'editor |
 | `lua/config/tasti.lua` | tutte le scorciatoie (anche quelle del menu) |
-| `lua/config/strumenti.lua` | funzioni per Git, GitHub, Claude, menu e guida |
+| `lua/config/strumenti.lua` | funzioni per Git, GitHub, Claude, esecuzione, menu e guida |
+| `lua/config/progetti.lua` | progetti e file nuovi organizzati per linguaggio |
 | `lua/config/wasd.lua` | movimento WASD |
 | `lua/config/vscode.lua` | scorciatoie stile VS Code |
 | `lua/plugins/` | i plugin, divisi per argomento |

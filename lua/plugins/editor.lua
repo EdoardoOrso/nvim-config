@@ -13,7 +13,12 @@ return {
         enabled = true,
         ui_select = true, -- i menu di scelta usano questa finestra
         sources = {
-          projects = { dev = { "~/Progetti", "~/Documenti" } },
+          -- elenco dei progetti di Snacks (quello di Spazio f p è in lua/config/progetti.lua)
+          projects = {
+            dev = vim.list_extend({ "~/Progetti", "~/Documenti" }, vim.tbl_map(function(n)
+              return "~/Progetti informatici/" .. n
+            end, { "Python", "C", "C++", "Java", "JavaScript", "TypeScript", "Rust", "Go", "Lua", "Web" })),
+          },
         },
       },
       input = { enabled = true },
@@ -31,10 +36,10 @@ return {
           keys = {
             { icon = "\u{f0e2} ", key = "u", desc = "Riprendi da dove eri rimasto", action = function() require("persistence").load() end },
             { icon = "\u{f016} ", key = "f", desc = "Trova file", action = function() Snacks.picker.files() end },
-            { icon = "\u{f067} ", key = "n", desc = "Nuovo file", action = ":ene | startinsert" },
-            { icon = "\u{f07b} ", key = "N", desc = "Nuovo progetto", action = function() require("config.strumenti").nuovo_progetto() end },
+            { icon = "\u{f067} ", key = "n", desc = "Nuovo file", action = function() require("config.progetti").nuovo_file() end },
+            { icon = "\u{f07b} ", key = "N", desc = "Nuovo progetto", action = function() require("config.progetti").nuovo_progetto() end },
+            { icon = "\u{f07c} ", key = "p", desc = "Apri un progetto", action = function() require("config.progetti").scegli_progetto() end },
             { icon = "\u{f017} ", key = "r", desc = "File recenti", action = function() Snacks.picker.recent() end },
-            { icon = "\u{f07c} ", key = "p", desc = "Apri un progetto", action = function() Snacks.picker.projects() end },
             { icon = "\u{f002} ", key = "c", desc = "Cerca testo nel progetto", action = function() Snacks.picker.grep() end },
             { icon = "\u{f1d3} ", key = "g", desc = "Git (Lazygit)", action = function() Snacks.lazygit() end },
             { icon = "󰚩 ", key = "a", desc = "Chiedi a Claude", action = ":ClaudeCode" },
