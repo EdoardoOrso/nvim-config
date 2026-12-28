@@ -340,7 +340,11 @@ local ESECUZIONE = {
   cpp = { 'g++ -std=c++20 -Wall -Wextra -c "$1" -o "$3/$2.o" && g++ "$3/$2.o" -o "$3/$2" && "$3/$2"', serve = "g++", pacchetto = "gcc" },
   c = { 'gcc -Wall -Wextra -c "$1" -o "$3/$2.o" && gcc "$3/$2.o" -o "$3/$2" && "$3/$2"', serve = "gcc", pacchetto = "gcc" },
   java = { 'javac -d "$3" -sourcepath . "$1" && java -cp "$3" "$2"', serve = "javac", pacchetto = "jdk-openjdk" },
-  rust = { 'rustc --edition 2021 "$1" -o "$3/$2" && "$3/$2"', serve = "rustc", pacchetto = "rust" },
+  -- con Cargo.toml compila tutto il progetto con cargo, altrimenti solo il file
+  rust = {
+    'if [ -f "$(dirname "$3")/Cargo.toml" ]; then cd "$(dirname "$3")" && CARGO_TARGET_DIR="$3" cargo run -q; else rustc --edition 2021 "$1" -o "$3/$2" && "$3/$2"; fi',
+    serve = "rustc", pacchetto = "rust",
+  },
   go = {
     'if [ -f go.mod ]; then go build -o "$3/$2" .; else go build -o "$3/$2" "$1"; fi && "$3/$2"',
     serve = "go", pacchetto = "go",

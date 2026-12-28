@@ -143,7 +143,8 @@ Ogni progetto ha la sua cartella, dentro la cartella del suo linguaggio:
 
 ## Programmare
 
-- **Colori del codice** ed **errori in tempo reale**: gli errori sono sottolineati e hanno una lettera a sinistra (`E` = errore, `A` = avviso).
+- **Colori del codice** ed **errori in tempo reale**: gli errori sono sottolineati e hanno una lettera a sinistra (`E` = errore, `A` = avviso). Funziona con C, C++, Python, Java, Go, Rust, JavaScript, TypeScript, HTML, CSS, Bash, Markdown e Lua. Con Java, la prima volta che apri un progetto servono alcuni secondi.
+- I progetti **Rust** usano la struttura standard: `Cargo.toml` e il codice in `src/main.rs`.
 - **Completamento automatico**: mentre scrivi compare un elenco di suggerimenti. Scegli con `Tab` o con le frecce, conferma con `Invio`.
 - **Formattazione automatica** ogni volta che salvi (tranne le note Markdown).
 

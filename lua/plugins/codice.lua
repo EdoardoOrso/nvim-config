@@ -17,6 +17,8 @@ local server = {
   "bashls", -- script della shell
   "marksman", -- Markdown
   "lua_ls", -- Lua (la configurazione di Neovim)
+  "gopls", -- Go
+  "rust_analyzer", -- Rust
 }
 
 -- Programmi che formattano il codice (installati da Mason)
@@ -58,6 +60,8 @@ return {
         settings = { Lua = { diagnostics = { globals = { "vim", "Snacks" } }, workspace = { checkThirdParty = false } } },
       })
       require("mason-lspconfig").setup({ ensure_installed = server, automatic_enable = true })
+      -- Java (jdtls) è installato a parte in ~/.local/opt/jdtls, perché Mason non riesce a scaricarlo
+      if vim.fn.executable("jdtls") == 1 then vim.lsp.enable("jdtls") end
 
       local registro = require("mason-registry")
       registro.refresh(function()
@@ -112,6 +116,9 @@ return {
         markdown = { "prettier" },
         sh = { "shfmt" }, bash = { "shfmt" },
         lua = { "stylua" },
+        go = { "gofmt" }, -- arriva insieme a Go
+        rust = { "rustfmt" }, -- arriva insieme a Rust
+        -- Java: lo formatta il suo controllore di errori (jdtls)
       },
       -- Formatta al salvataggio, tranne le note Markdown (quelle solo con Spazio c f)
       format_on_save = function(buf)

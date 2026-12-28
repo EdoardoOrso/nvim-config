@@ -8,7 +8,7 @@ La mia configurazione di Neovim: un editor moderno nel terminale, con menu e com
 - **Movimento WASD** stile Minecraft (si spegne con `Spazio o k`)
 - **Scorciatoie come VS Code**: `Ctrl+C/X/V/Z/Y/A`, `Shift + frecce`, `Ctrl+/`, `Ctrl+P`, `Ctrl+B`
 - **Programmazione**: errori in tempo reale, completamento automatico, formattazione al salvataggio
-  (C/C++, Python, JavaScript/TypeScript, HTML/CSS, Bash, Markdown)
+  (C/C++, Python, Java, Go, Rust, JavaScript/TypeScript, HTML/CSS, Bash, Markdown, Lua)
 - **Progetti organizzati per linguaggio** in `~/Progetti informatici/<Linguaggio>/<progetto>/`:
   nuovo progetto (`Spazio f N`), nuovo file nella cartella giusta (`Spazio f n`), apri un progetto (`Spazio f p`);
   i file compilati vanno in `build/`
@@ -43,3 +43,4 @@ nvim
 ```
 
 Al primo avvio i plugin si installano da soli; gli strumenti dei linguaggi si scaricano con Mason (`Spazio o m`).
+Per Java serve `jdtls` nel PATH (scaricabile da https://download.eclipse.org/jdtls/snapshots/): viene attivato solo se c'è.

@@ -56,8 +56,17 @@ M.LINGUAGGI = {
     modello = function(P) return { ('const saluto: string = "Ciao da %s!";'):format(P), "console.log(saluto);" } end,
   },
   {
-    nome = "Rust", ext = { "rs" }, principale = "main.rs",
+    -- struttura standard di Rust (Cargo): Cargo.toml e src/main.rs
+    nome = "Rust", ext = { "rs" }, principale = "src/main.rs", ignora = { "target/" },
     modello = function(P) return { "fn main() {", ('    println!("Ciao da %s!");'):format(P), "}" } end,
+    extra = function(P)
+      local nome = P:lower():gsub("[^%w_%-]", "_"):gsub("^(%d)", "_%1")
+      return {
+        ["Cargo.toml"] = { "[package]", ('name = "%s"'):format(nome), 'version = "0.1.0"', 'edition = "2021"', "", "[dependencies]" },
+        -- i file compilati (anche quelli del controllo errori) vanno in build/ invece che in target/
+        [".cargo/config.toml"] = { "[build]", 'target-dir = "build"' },
+      }
+    end,
   },
   {
     nome = "Go", ext = { "go" }, principale = "main.go",
@@ -165,6 +174,7 @@ end
 -- Elenco dei progetti
 ---------------------------------------------------------------------------
 local function sottocartelle(dir)
+  if vim.fn.isdirectory(dir) == 0 then return {} end
   local ok, nomi = pcall(vim.fn.readdir, dir)
   if not ok then return {} end
   local out = {}
@@ -265,7 +275,10 @@ local function crea_progetto(L, nome, principale)
   vim.fn.mkdir(dir, "p")
   local function scrivi(file, righe)
     local p = dir .. "/" .. file
-    if vim.fn.filereadable(p) == 0 then vim.fn.writefile(righe, p) end
+    if vim.fn.filereadable(p) == 0 then
+      vim.fn.mkdir(vim.fs.dirname(p), "p")
+      vim.fn.writefile(righe, p)
+    end
   end
   scrivi("README.md", {
     "# " .. nome, "", "Progetto " .. L.nome .. " creato con Neovim.", "",
